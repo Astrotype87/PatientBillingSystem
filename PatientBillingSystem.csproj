@@ -1,0 +1,423 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{E699A49E-9F2E-4DAA-B55F-06256BA0A352}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>PatientBillingSystem</RootNamespace>
+    <AssemblyName>PatientBillingSystem</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <LangVersion>11.0</LangVersion>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Controls\FormattedNumericUpDown.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Database.cs" />
+    <Compile Include="Forms\EnumStates.cs" />
+    <Compile Include="Forms\HomeForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\HomeForm.Designer.cs">
+      <DependentUpon>HomeForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\LoginForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\LoginForm.Designer.cs">
+      <DependentUpon>LoginForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\SearchDoctorForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\SearchDoctorForm.Designer.cs">
+      <DependentUpon>SearchDoctorForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\SearchNurseForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\SearchNurseForm.Designer.cs">
+      <DependentUpon>SearchNurseForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\SearchPatientForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\SearchPatientForm.Designer.cs">
+      <DependentUpon>SearchPatientForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\SearchSpecialtyForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\SearchSpecialtyForm.Designer.cs">
+      <DependentUpon>SearchSpecialtyForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\ViewNotificationForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\ViewNotificationForm.Designer.cs">
+      <DependentUpon>ViewNotificationForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Appointment\ManageAppointmentsPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Appointment\ManageAppointmentsPage.Designer.cs">
+      <DependentUpon>ManageAppointmentsPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Diagnosis\InfoDiagnosisPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Diagnosis\InfoDiagnosisPage.Designer.cs">
+      <DependentUpon>InfoDiagnosisPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Patient\InfoPatientPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Patient\InfoPatientPage.Designer.cs">
+      <DependentUpon>InfoPatientPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Billing\InfoBillingPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Billing\InfoBillingPage.Designer.cs">
+      <DependentUpon>InfoBillingPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Appointment\InfoAppointmentPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Appointment\InfoAppointmentPage.Designer.cs">
+      <DependentUpon>InfoAppointmentPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Accounts\ViewDoctorAccountsPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Accounts\ViewDoctorAccountsPage.Designer.cs">
+      <DependentUpon>ViewDoctorAccountsPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Doctor\ManageDoctorSchedulePage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Doctor\ManageDoctorSchedulePage.Designer.cs">
+      <DependentUpon>ManageDoctorSchedulePage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Notifications\NotificationsPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Notifications\NotificationsPage.Designer.cs">
+      <DependentUpon>NotificationsPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Payment\InfoPaylogPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Payment\InfoPaylogPage.Designer.cs">
+      <DependentUpon>InfoPaylogPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Payment\InfoPaymentPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Payment\InfoPaymentPage.Designer.cs">
+      <DependentUpon>InfoPaymentPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Service\InfoServicesPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Service\InfoServicesPage.Designer.cs">
+      <DependentUpon>InfoServicesPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Appointment\ViewAppointmentsPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Appointment\ViewAppointmentsPage.Designer.cs">
+      <DependentUpon>ViewAppointmentsPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Accounts\ViewPatientAccountsPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Accounts\ViewPatientAccountsPage.Designer.cs">
+      <DependentUpon>ViewPatientAccountsPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Vitals\InfoVitalsPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Vitals\InfoVitalsPage.Designer.cs">
+      <DependentUpon>InfoVitalsPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Registration\InfoRegistrationPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Registration\InfoRegistrationPage.Designer.cs">
+      <DependentUpon>InfoRegistrationPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Payment\ProcessPaymentPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Payment\ProcessPaymentPage.Designer.cs">
+      <DependentUpon>ProcessPaymentPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Billing\SetBillingPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Billing\SetBillingPage.Designer.cs">
+      <DependentUpon>SetBillingPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Payment\SetPaymentPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Payment\SetPaymentPage.Designer.cs">
+      <DependentUpon>SetPaymentPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Accounts\ViewAccountsPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Accounts\ViewAccountsPage.Designer.cs">
+      <DependentUpon>ViewAccountsPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\HomePage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\HomePage.Designer.cs">
+      <DependentUpon>HomePage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Billing\ViewBillingsPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Billing\ViewBillingsPage.Designer.cs">
+      <DependentUpon>ViewBillingsPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Diagnosis\ViewDiagnosesPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Diagnosis\ViewDiagnosesPage.Designer.cs">
+      <DependentUpon>ViewDiagnosesPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Accounts\ViewDoctorsPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Accounts\ViewDoctorsPage.Designer.cs">
+      <DependentUpon>ViewDoctorsPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Accounts\ViewNursesPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Accounts\ViewNursesPage.Designer.cs">
+      <DependentUpon>ViewNursesPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Patient\ViewPatientsPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Patient\ViewPatientsPage.Designer.cs">
+      <DependentUpon>ViewPatientsPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Payment\ViewPaymentsPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Payment\ViewPaymentsPage.Designer.cs">
+      <DependentUpon>ViewPaymentsPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Payment\ViewPaylogsPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Payment\ViewPaylogsPage.Designer.cs">
+      <DependentUpon>ViewPaylogsPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Registration\ViewRegistrationsPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Registration\ViewRegistrationsPage.Designer.cs">
+      <DependentUpon>ViewRegistrationsPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Service\SetServicePage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Service\SetServicePage.Designer.cs">
+      <DependentUpon>SetServicePage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Vitals\ViewVitalsPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Vitals\ViewVitalsPage.Designer.cs">
+      <DependentUpon>ViewVitalsPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Forms\HomeForm.resx">
+      <DependentUpon>HomeForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\LoginForm.resx">
+      <DependentUpon>LoginForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\SearchDoctorForm.resx">
+      <DependentUpon>SearchDoctorForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\SearchNurseForm.resx">
+      <DependentUpon>SearchNurseForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\SearchPatientForm.resx">
+      <DependentUpon>SearchPatientForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\SearchSpecialtyForm.resx">
+      <DependentUpon>SearchSpecialtyForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\ViewNotificationForm.resx">
+      <DependentUpon>ViewNotificationForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Accounts\ViewDoctorAccountsPage.resx">
+      <DependentUpon>ViewDoctorAccountsPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Appointment\ManageAppointmentsPage.resx">
+      <DependentUpon>ManageAppointmentsPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Appointment\InfoAppointmentPage.resx">
+      <DependentUpon>InfoAppointmentPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Diagnosis\InfoDiagnosisPage.resx">
+      <DependentUpon>InfoDiagnosisPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Patient\InfoPatientPage.resx">
+      <DependentUpon>InfoPatientPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Billing\InfoBillingPage.resx">
+      <DependentUpon>InfoBillingPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Doctor\ManageDoctorSchedulePage.resx">
+      <DependentUpon>ManageDoctorSchedulePage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Notifications\NotificationsPage.resx">
+      <DependentUpon>NotificationsPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Payment\InfoPaylogPage.resx">
+      <DependentUpon>InfoPaylogPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Payment\InfoPaymentPage.resx">
+      <DependentUpon>InfoPaymentPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Registration\InfoRegistrationPage.resx">
+      <DependentUpon>InfoRegistrationPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Service\InfoServicesPage.resx">
+      <DependentUpon>InfoServicesPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Appointment\ViewAppointmentsPage.resx">
+      <DependentUpon>ViewAppointmentsPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Accounts\ViewPatientAccountsPage.resx">
+      <DependentUpon>ViewPatientAccountsPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Vitals\InfoVitalsPage.resx">
+      <DependentUpon>InfoVitalsPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Payment\ProcessPaymentPage.resx">
+      <DependentUpon>ProcessPaymentPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Billing\SetBillingPage.resx">
+      <DependentUpon>SetBillingPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Payment\SetPaymentPage.resx">
+      <DependentUpon>SetPaymentPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Accounts\ViewAccountsPage.resx">
+      <DependentUpon>ViewAccountsPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\HomePage.resx">
+      <DependentUpon>HomePage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Billing\ViewBillingsPage.resx">
+      <DependentUpon>ViewBillingsPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Diagnosis\ViewDiagnosesPage.resx">
+      <DependentUpon>ViewDiagnosesPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Accounts\ViewDoctorsPage.resx">
+      <DependentUpon>ViewDoctorsPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Accounts\ViewNursesPage.resx">
+      <DependentUpon>ViewNursesPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Patient\ViewPatientsPage.resx">
+      <DependentUpon>ViewPatientsPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Payment\ViewPaylogsPage.resx">
+      <DependentUpon>ViewPaylogsPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Payment\ViewPaymentsPage.resx">
+      <DependentUpon>ViewPaymentsPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Registration\ViewRegistrationsPage.resx">
+      <DependentUpon>ViewRegistrationsPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Service\SetServicePage.resx">
+      <DependentUpon>SetServicePage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Vitals\ViewVitalsPage.resx">
+      <DependentUpon>ViewVitalsPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icons8-back-52.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Resources\bell.png" />
+    <Content Include="Resources\facebook-notification-bell-icon-21.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
